@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Emoji Speech icon</title>
+  <desc id="desc">A lizard emoji inside a speech bubble.</desc>
+  <rect width="512" height="512" rx="112" fill="#fff7ed"/>
+  <path fill="#fb923c" d="M112 141c0-38 31-69 69-69h150c38 0 69 31 69 69v117c0 38-31 69-69 69h-94l-76 72c-12 11-32 3-32-14v-68c-11-12-17-28-17-45V141Z"/>
+  <text x="256" y="245" text-anchor="middle" dominant-baseline="middle" font-family="Apple Color Emoji, Segoe UI Emoji, Noto Color Emoji, sans-serif" font-size="138">🦎</text>
+</svg>

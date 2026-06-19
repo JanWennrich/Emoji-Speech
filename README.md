@@ -18,6 +18,7 @@ than using `speechSynthesis` directly.
 
 - Svelte 5
 - Vite
+- `vite-plugin-pwa`
 - `@readium/speech`
 - Browser Web Speech / Speech Synthesis support
 
@@ -54,6 +55,15 @@ Preview the production build locally:
 npm run preview
 ```
 
+## Offline Support
+
+Production builds generate a service worker and web app manifest through
+`vite-plugin-pwa`. After the app has been loaded once, the generated Vite assets
+are cached and can be served offline.
+
+Speech still depends on the browser and operating system speech synthesis stack.
+Offline pronunciation may vary by browser and by the voices installed locally.
+
 ## How It Works
 
 1. `@readium/speech` initializes a `WebSpeechEngine` and a
@@ -81,6 +91,7 @@ src/
   speech.js                   Readium speech integration
 styles.css                    Global app styling
 index.html                    Vite HTML entrypoint
+public/                       PWA icons and static assets
 ```
 
 ## Notes
