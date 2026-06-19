@@ -1,7 +1,7 @@
 <script>
   import { onMount } from "svelte";
   import { buildEmojiGroups } from "./emoji.js";
-  import { EmojiSpeechService } from "./speech.js";
+  import { EmojiSpeechService, formatVoiceLabel } from "./speech.js";
   import EmojiGrid from "./components/EmojiGrid.svelte";
   import Hero from "./components/Hero.svelte";
   import SpeechControls from "./components/SpeechControls.svelte";
@@ -15,10 +15,19 @@
   let selectedEmoji = null;
   let controlsDisabled = true;
   let settingsOpen = false;
+  let selectedVoice = null;
 
   function getSelectedVoice() {
-    return voices[Number(selectedVoiceIndex)] ?? null;
+    return selectedVoice;
   }
+
+  $: selectedVoice = voices[Number(selectedVoiceIndex)] ?? null;
+  $: selectedLanguageLabel =
+    languages.find((language) => language.code === selectedLanguage)?.label ??
+    "Choose language";
+  $: selectedVoiceLabel = selectedVoice
+    ? formatVoiceLabel(selectedVoice)
+    : "Choose voice";
 
   async function handleLanguageChange(languageCode) {
     selectedLanguage = languageCode;
@@ -72,35 +81,64 @@
 </script>
 
 <div class="page-shell">
-  <div class="orb orb-left" aria-hidden="true"></div>
-  <div class="orb orb-right" aria-hidden="true"></div>
-
   <main class="app">
-    <Hero />
-    <details class="settings-panel" bind:open={settingsOpen}>
-      <summary class="settings-toggle">
-        <span>Voice Settings</span>
-        <span class="settings-hint">{settingsOpen ? "Hide" : "Show"}</span>
-      </summary>
-      <SpeechControls
-        {languages}
-        {selectedLanguage}
-        {voices}
-        {selectedVoiceIndex}
-        disabled={controlsDisabled}
-        onLanguageChange={handleLanguageChange}
-        onVoiceChange={handleVoiceChange}
-      />
-    </details>
-    <EmojiGrid
-      {emojiGroups}
+    <Hero
+      languageLabel={selectedLanguageLabel}
+      voiceLabel={selectedVoiceLabel}
       {selectedEmoji}
-      onSelectEmoji={handleEmojiSelect}
+      {settingsOpen}
+      onToggleSettings={() => settingsOpen = !settingsOpen}
     />
+
+    <div class="workspace">
+      <EmojiGrid
+        {emojiGroups}
+        {selectedEmoji}
+        onSelectEmoji={handleEmojiSelect}
+      />
+
+      {#if settingsOpen}
+        <button
+          type="button"
+          class="settings-scrim"
+          aria-label="Close voice settings"
+          on:click={() => settingsOpen = false}
+        ></button>
+      {/if}
+
+      <aside
+        id="voice-settings"
+        class="settings-panel"
+        class:is-open={settingsOpen}
+        aria-label="Voice settings"
+      >
+        <div class="settings-heading">
+          <h2>Voice Settings</h2>
+          <button
+            type="button"
+            class="panel-close"
+            aria-label="Close voice settings"
+            on:click={() => settingsOpen = false}
+          >
+            ×
+          </button>
+        </div>
+
+        <SpeechControls
+          {languages}
+          {selectedLanguage}
+          {voices}
+          {selectedVoiceIndex}
+          disabled={controlsDisabled}
+          onLanguageChange={handleLanguageChange}
+          onVoiceChange={handleVoiceChange}
+        />
+      </aside>
+    </div>
   </main>
   <footer class="app-footer">
     <p>
-      Made with ❤️ by
+      Made by
       <a href="https://janwennrich.github.io/" target="_blank">Jan W.</a>
     </p>
   </footer>

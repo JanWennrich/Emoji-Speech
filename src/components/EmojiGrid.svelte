@@ -35,6 +35,7 @@
         on:click={() => selectGroup(group.id)}
       >
         <span class="emoji-tab-icon" aria-hidden="true">{group.tabEmoji}</span>
+        <span>{group.label}</span>
       </button>
     {/each}
   </div>
